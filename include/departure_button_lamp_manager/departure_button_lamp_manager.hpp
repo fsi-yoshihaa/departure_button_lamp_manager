@@ -57,7 +57,6 @@ private:
 
   bool active_polarity_;
 
-  void callbackStateMessage();
   void publishLampState(const bool value);
   void lampManager();
 

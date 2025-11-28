@@ -52,11 +52,13 @@ DepartureButtonLampManager::~DepartureButtonLampManager() { publishLampState(fal
 void DepartureButtonLampManager::onState(const RouteState::ConstSharedPtr msg)
 {
   state_ = msg->state;
+  lampManager();
 }
 
 void DepartureButtonLampManager::onRoute(const Route::ConstSharedPtr msg)
 {
   route_.data = msg->data;
+  lampManager();
 }
 
 void DepartureButtonLampManager::onOperationModeState(const OperationModeState::ConstSharedPtr msg)
@@ -64,22 +66,16 @@ void DepartureButtonLampManager::onOperationModeState(const OperationModeState::
   is_autoware_control_ = msg ->is_autoware_control_enabled;
   is_in_transition_ = msg ->is_in_transition;
   mode_ = msg ->mode;
+  lampManager();
 }
 
 void DepartureButtonLampManager::onAutonomousDrivingStartButton(const AutonomousDrivingStartButton::ConstSharedPtr msg)
 {
   is_accept_ = msg ->is_engage_accepted;
   is_request_ = msg ->is_engage_requesting;
-}
-
-void DepartureButtonLampManager::callbackStateMessage()
-{
-  RCLCPP_INFO_THROTTLE(
-    this->get_logger(), *this->get_clock(), 1.0,
-    "[DepartureButtonLampManager::callbackStateMessage]");
-
   lampManager();
 }
+
 
 void DepartureButtonLampManager::publishLampState(const bool value)
 {
